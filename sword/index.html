@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fellowship: Reforged</title>
+<link rel="stylesheet" href="../gallery/page.css">
+</head>
+<body class="one">
+<main style="--wide:560px">
+  <h1>Reforged</h1>
+  <p class="sub">A merge switch that joins a broken sword. <code>&lt;fellowship-sword&gt;</code></p>
+  <form>
+    <fellowship-sword id="el" name="sword"></fellowship-sword>
+  </form>
+  <p class="said" aria-live="polite"></p>
+  <p class="hint">Slide the hilt toward the tip, or tap the blade. Tap again to separate it.</p>
+  <p class="hint"><button type="button" class="act" data-sound aria-pressed="true">Sound on</button></p>
+  <p class="hint back"><a href="../gallery/">All twenty-four</a> · <a href="https://github.com/finktheartist/fellowship-ui/blob/main/sword/README.md">Docs</a></p>
+</main>
+<script src="sword.js"></script>
+<script src="../gallery/sound.js"></script>
+<script>
+// This page's own wiring. The control is all in sword.js.
+// ?embed=1 hides the heading, the hint and the readout.
+const el = document.getElementById('el'), said = document.querySelector('.said');
+if (new URLSearchParams(location.search).get('embed') === '1') document.documentElement.classList.add('embed');
+const words = () => '';
+const say = (why) => { said.textContent = ''; const b = document.createElement('b'); b.textContent = why; said.append(b, ' \u00a0value: ' + el.value + (words() ? ' \u00a0\u00b7\u00a0 ' + words() : '')); };
+for (const type of ["input","change","refresh","send","archive","restore","block","allow","rally","stand-down","confirm","reset-ring","ended","elapsed","separate","merge","close","open","recall","request-help","clear-queue"]) el.addEventListener(type, () => say(type));
+
+document.querySelector('form').addEventListener('submit', (e) => e.preventDefault());
+say('ready');
+</script>
+</body>
+</html>

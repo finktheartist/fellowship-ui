@@ -1,0 +1,60 @@
+/* The look of the gallery and of each control's own demo page. The controls carry none of this: they are plain
+   custom elements and only need a dark page behind them. Star-glass puts the class "day" on <html>, and the
+   second block of colours is what answers it. */
+@font-face { font-family: Cinzel; src: url(../fonts/cinzel.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Garamond; font-style: italic; src: url(../fonts/garamond-italic.woff2) format("woff2"); font-display: swap; }
+:root { --ground: #0f1113; --ink: #f7e6cb; --gold: #dfbd84; --fine: #cebea7; --rule: #504633; --faint: #39352e; color-scheme: dark; }
+:root.day { --ground: #f6efdb; --ink: #352414; --gold: #7b4d1e; --fine: #5e4833; --rule: #bda47c; --faint: #d7c7a8; color-scheme: light; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; background: var(--ground); transition: background-color .5s; }
+body { margin: 0; color: var(--ink); font: 400 16px/1.5 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--rule); } a:hover { color: var(--gold); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+code { font: 13px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--fine); }
+.act, .key { display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 2px; background: none; color: var(--gold); font: 400 12px/1 Cinzel, Georgia, serif; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
+.act:hover, .key:hover { border-color: var(--gold); color: var(--ink); }
+.key.full { background: var(--gold); border-color: var(--gold); color: var(--ground); } .key.full:hover { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+.said { margin: 10px 0 0; min-height: 1.5em; font: 400 11px/1.5 Cinzel, Georgia, serif; letter-spacing: .12em; text-transform: uppercase; color: var(--fine); overflow-wrap: anywhere; }
+.said b { color: var(--gold); font-weight: 400; }
+.sub, .hint { color: var(--fine); font: italic 400 17px/1.4 Garamond, "Iowan Old Style", Georgia, serif; }
+
+/* ---- a control's own page */
+.one { min-height: 100svh; display: grid; place-items: center; }
+.one main { width: min(var(--wide, 560px), 100vw - 32px); padding: 34px 0 56px; text-align: center; }
+.one h1 { margin: 0; font: 400 30px/1.1 Cinzel, Georgia, serif; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.one .sub { margin: 8px 0 0; }
+.one form { display: grid; justify-items: center; margin: 22px 0 0; padding: 22px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--faint); }
+.one .hint { margin: 12px 0 0; } .one .acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.embed .one { place-items: start center; min-height: 0; }
+.embed .one h1, .embed .one .sub, .embed .one .hint, .embed .one .said { display: none; }
+.embed .one main { padding: 0; } .embed .one form { margin: 0; padding: 0; border: 0; }
+
+/* ---- the gallery */
+.page { max-width: 1180px; margin: 0 auto; padding: 26px 20px 80px; }
+.by { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin: 0 0 40px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); font: 400 11px/1.6 Cinzel, Georgia, serif; letter-spacing: .14em; text-transform: uppercase; color: var(--fine); }
+.by span { margin-right: auto; } .by a { text-decoration: none; padding: 6px 0; } .by a b { color: var(--gold); font-weight: 400; } .by a i { font-style: normal; }
+header.top { text-align: center; }
+header.top h1 { margin: 0; font: 400 clamp(38px, 8vw, 84px)/1 Cinzel, Georgia, serif; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.lede { margin: 18px auto 0; max-width: 640px; font-size: 18px; line-height: 1.5; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 22px 0 0; }
+.group { margin: 64px 0 0; }
+.group h2 { display: flex; align-items: center; gap: 1.4em; margin: 0; font: 400 15px/1.2 Cinzel, Georgia, serif; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); text-align: center; }
+.group h2::before, .group h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--rule) 40%, var(--gold)); } .group h2::after { transform: rotate(180deg); }
+.group > .sub { margin: 8px 0 0; text-align: center; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 46px 30px; margin-top: 30px; }
+.grid.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.piece { min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.piece h3 { margin: 0; font: 400 15px/1.2 Cinzel, Georgia, serif; letter-spacing: .16em; text-transform: uppercase; }
+.piece h3 b { color: var(--gold); font-weight: 400; margin-right: .7em; }
+.piece .tag { margin: 5px 0 0; } .piece .sub { margin: 4px 0 0; font-size: 16px; }
+.stage { flex: 1; width: 100%; display: grid; place-items: center; margin: 14px 0 0; }
+.stage form { width: min(100%, var(--wide)); display: grid; justify-items: center; }
+/* before its file arrives a control is an empty element: hold its place at the shape it will have */
+.stage form > :not(:defined) { display: block; width: 100%; aspect-ratio: 1 / var(--shape); border-radius: 12px; background: radial-gradient(ellipse closest-side, #dfbd8414, transparent); }
+.piece .hint { margin: 2px 0 0; font-size: 15px; }
+.acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px 0 0; }
+.acts .key, .acts .act { min-height: 30px; padding: 0 10px; font-size: 11px; letter-spacing: .1em; }
+.note { margin: 70px auto 0; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--fine); max-width: 760px; font-size: 15px; text-align: center; }
+@media (max-width: 980px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .page { padding: 20px 16px 64px; } .grid, .grid.wide { grid-template-columns: minmax(0, 1fr); gap: 40px; } .lede { font-size: 16px; } .by span { flex-basis: 100%; } .by a i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }

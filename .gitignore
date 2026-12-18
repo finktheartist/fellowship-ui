@@ -1,0 +1,9 @@
+.vercel
+node_modules
+_dev/
+.DS_Store
+# built and tested here, left out of the published set (see HELD in tools/spec.mjs)
+river/
+art/oaths/valley.webp
+art/oaths/longboat.webp
+art/oaths/ash-oar.webp

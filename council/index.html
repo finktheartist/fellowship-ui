@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fellowship: Council</title>
+<link rel="stylesheet" href="../gallery/page.css">
+</head>
+<body class="one">
+<main style="--wide:620px">
+  <h1>Council</h1>
+  <p class="sub">A nine-step stepper around a table. <code>&lt;fellowship-council&gt;</code></p>
+  <form>
+    <fellowship-council id="el" name="council"></fellowship-council>
+  </form>
+  <p class="said" aria-live="polite"></p>
+  <p class="hint">Tap the centre for the next pledge, or turn the table clockwise. Tap a seat to jump to it.</p>
+  <p class="hint acts"><button type="button" class="act" onclick="el.play()">Play all nine</button> <button type="button" class="act" onclick="el.value = 0">Clear</button></p>
+  <p class="hint"><button type="button" class="act" data-sound aria-pressed="true">Sound on</button></p>
+  <p class="hint back"><a href="../gallery/">All twenty-four</a> · <a href="https://github.com/finktheartist/fellowship-ui/blob/main/council/README.md">Docs</a></p>
+</main>
+<script src="council.js"></script>
+<script src="../gallery/sound.js"></script>
+<script>
+// This page's own wiring. The control is all in council.js.
+// ?embed=1 hides the heading, the hint and the readout.
+const el = document.getElementById('el'), said = document.querySelector('.said');
+if (new URLSearchParams(location.search).get('embed') === '1') document.documentElement.classList.add('embed');
+const words = () => (el.value ? el.lines[el.value - 1][1] : 'No pledges yet');
+const say = (why) => { said.textContent = ''; const b = document.createElement('b'); b.textContent = why; said.append(b, ' \u00a0value: ' + el.value + (words() ? ' \u00a0\u00b7\u00a0 ' + words() : '')); };
+for (const type of ["input","change","refresh","send","archive","restore","block","allow","rally","stand-down","confirm","reset-ring","ended","elapsed","separate","merge","close","open","recall","request-help","clear-queue"]) el.addEventListener(type, () => say(type));
+el.addEventListener('statechange', () => say(said.firstChild?.textContent || 'ready'));
+document.querySelector('form').addEventListener('submit', (e) => e.preventDefault());
+say('ready');
+</script>
+</body>
+</html>

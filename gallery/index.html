@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Fellowship</title>
+<meta name="description" content="Ordinary UI controls built as props from a fantasy film. Each is a single file with no dependencies.">
+<meta property="og:title" content="The Fellowship">
+<meta property="og:description" content="Ordinary UI controls built as props from a fantasy film. Each is a single file with no dependencies.">
+<meta property="og:image" content="poster.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f1113'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23dfbd84' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<div class="page">
+  <nav class="by" aria-label="Justin Finkelman elsewhere">
+    <span>By <a href="https://finktheartist.tech" target="_blank" rel="noopener">Justin Finkelman</a></span>
+    <a href="https://x.com/crtvTeknologist" target="_blank" rel="noopener"><b>X</b> <i>@crtvTeknologist</i></a>
+    <a href="https://www.instagram.com/finktheartist/" target="_blank" rel="noopener"><b>Instagram</b> <i>@finktheartist</i></a>
+    <a href="https://github.com/finktheartist" target="_blank" rel="noopener"><b>GitHub</b> <i>@finktheartist</i></a>
+  </nav>
+  <header class="top">
+    <h1>The Fellowship</h1>
+    <p class="lede" id="lede"></p>
+    <p class="links"><button class="key full" type="button" data-sound aria-pressed="true">Sound on</button><a class="key" href="https://github.com/finktheartist/fellowship-ui">GitHub</a><a class="key" href="../skills/fellowship-ui/SKILL.md">The skill</a><a class="key" href="https://github.com/finktheartist/fellowship-ui/tree/main/making-of">How it was made</a></p>
+  </header>
+  <main id="groups"></main>
+  <p class="note" id="note"></p>
+</div>
+<script src="sound.js"></script>
+<script src="items.js"></script>
+<script>
+// The gallery: every control on one page, with its install line and a prompt that hands a coding agent the real file.
+// Each control is a file of one to several megabytes, so a card only fetches its file when it is about to scroll into view.
+const WORDS = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty twenty-one twenty-two twenty-three twenty-four twenty-five'.split(' ');
+const count = WORDS[ITEMS.length], Count = count[0].toUpperCase() + count.slice(1);
+const sizes = ITEMS.map((it) => Number(it.mb));
+document.getElementById('lede').textContent = `${Count} ordinary controls, each built as a prop from a fantasy film. The notifications switch is a brass bell. Hold to confirm drops a gold band into a pit of fire. The nine-step stepper is nine people around a table, and each one says a line. Under every prop is a real control that works with a keyboard.`;
+document.getElementById('note').innerHTML = `Each control is one file with its artwork and sounds inside it, between ${Math.min(...sizes)} and ${Math.max(...sizes)} MB, so this page fetches a control only when you scroll to it. Sound starts with your first tap. Everything settles straight to its end state for <code>prefers-reduced-motion</code>. An unofficial study inspired by fantasy films; not affiliated with or endorsed by any rights holder. Sound effects from the <a href="https://elevenlabs.io/">ElevenLabs</a> library.`;
+
+const SKILL = { url: new URL('../skills/fellowship-ui/SKILL.md', location.href).href, install: `npx skills add ${REPO}` };
+const fileUrl = (id) => new URL(`../${id}/${id}.js`, location.href).href;
+const prompt = (it) => [
+  `Add "${it.name}" from The Fellowship to my app. It is a single JavaScript file with no dependencies that defines a <${it.tag}> element.`,
+  `1. Get the file from ${fileUrl(it.id)} and save it in my project as public/fellowship-ui/${it.id}.js. Do not rewrite it or split it up: the artwork and sounds are inside it, which is why it is about ${it.mb} MB.`,
+  `2. Load it with a plain script tag (not type="module"). Add the script when the control is about to be shown, not in the head.`,
+  ...it.wire.map((l, i) => `${i + 3}. ${l}`),
+  `${it.wire.length + 3}. It fills the width it is given, up to ${it.width} pixels, and keeps its shape. It is made for a dark page background (#0f1113). It makes sound after the first tap; window.Fellowship.muted = true silences it. It settles straight to its end state for prefers-reduced-motion.`,
+  `When you are done, show me where you put it and what listens to it. If something about it needs to look different, tell me instead of editing the file.`,
+  ``,
+  `These controls were made with my fellowship-ui skill: ${SKILL.url}`,
+  `If you can install skills, install it with: ${SKILL.install}`,
+  `Read it before you start. For this job, follow its "Wire it in" and "Check it" sections. If I later ask you to change a control, or to make another in the same style, use the whole skill.`,
+].join('\n');
+
+const EVENTS = ['input', 'change', 'refresh', 'send', 'archive', 'restore', 'block', 'allow', 'rally', 'stand-down', 'confirm', 'reset-ring', 'ended', 'elapsed', 'separate', 'merge', 'close', 'open', 'recall', 'request-help', 'clear-queue'];
+const groups = document.getElementById('groups');
+const want = new Map();
+let n = 0;
+for (const g of GROUPS) {
+  const section = document.createElement('section'); section.className = 'group'; section.id = g.kit;
+  section.innerHTML = `<h2></h2><p class="sub"></p><div class="grid${g.kit === 'scene' ? ' wide' : ''}"></div>`;
+  section.querySelector('h2').textContent = g.title; section.querySelector('.sub').textContent = g.line;
+  groups.append(section);
+  for (const it of ITEMS.filter((x) => x.kit === g.kit)) {
+    const card = document.createElement('article'); card.className = 'piece'; card.id = it.id;
+    card.innerHTML = `<h3><b>${String(++n).padStart(2, '0')}</b>${it.name}</h3><p class="tag"><code>&lt;${it.tag}&gt;</code></p><p class="sub">${it.sub}</p>
+      <div class="stage" style="--shape:${it.shape};--wide:${it.width}px"><form>${it.html}</form></div>
+      <p class="said" aria-live="polite"></p><p class="hint">${it.hint}</p>
+      <div class="acts">${it.buttons.map((b, i) => `<button class="act" type="button" data-run="${i}">${b[0]}</button>`).join('')}<a class="key" href="../${it.id}/">Docs</a><button class="key" type="button" data-copy="cmd">Copy install</button><button class="key" type="button" data-copy="prompt">Copy a prompt</button></div>`;
+    section.querySelector('.grid').append(card);
+    const el = card.querySelector(it.tag), said = card.querySelector('.said');
+    const words = () => (it.words === 'status' ? el.status : it.words === 'label' ? el.label : it.words === 'line' ? (el.value ? el.lines[el.value - 1][1] : 'No pledges yet') : it.words === 'aria' ? el.getAttribute('aria-valuetext') : '');
+    const say = (why, what) => { said.textContent = ''; const b = document.createElement('b'); b.textContent = why; said.append(b, '  ' + (what ?? `${it.prop}: ${el[it.prop]}` + (words() ? '  ·  ' + words() : ''))); };
+    for (const type of EVENTS) el.addEventListener(type, () => say(type));
+    for (const type of ['readout', 'statechange']) el.addEventListener(type, () => say(said.firstChild?.textContent || 'ready'));
+    card.querySelector('form').addEventListener('submit', (e) => e.preventDefault());
+    card.querySelectorAll('[data-run]').forEach((b) => b.addEventListener('click', () => new Function('el', it.buttons[b.dataset.run][1])(el)));
+    card.querySelector('[data-copy=cmd]').addEventListener('click', () => copy(`npx shadcn add ${REPO}/${it.id}`, 'Install command', say));
+    card.querySelector('[data-copy=prompt]').addEventListener('click', () => copy(prompt(it), 'Prompt', say));
+    want.set(card, () => { const s = document.createElement('script'); s.src = fileUrl(it.id); s.onload = () => say('ready'); s.onerror = () => say('error', 'could not load ' + it.id + '.js'); document.head.append(s); });
+  }
+}
+// Fetch a control's file when its card is within a screen of the viewport. ?all loads every one at once.
+const load = (card) => { const go = want.get(card); if (go) { want.delete(card); go(); } };
+if (new URLSearchParams(location.search).has('all') || !('IntersectionObserver' in window)) [...want.keys()].forEach(load);
+else {
+  const io = new IntersectionObserver((seen) => { for (const s of seen) if (s.isIntersecting) { io.unobserve(s.target); load(s.target); } }, { rootMargin: '100% 0px' });
+  for (const card of want.keys()) io.observe(card);
+}
+// Copying needs the clipboard API, which plain http (other than localhost) does not have, so fall back to a selected textarea.
+async function copy(text, what, say) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch {
+    const t = Object.assign(document.createElement('textarea'), { value: text }); t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select();
+    try { ok = document.execCommand('copy'); } catch {} t.remove();
+  }
+  say(ok ? 'copied' : 'sorry', ok ? what + ' is on the clipboard.' : 'Could not copy here.');
+}
+</script>
+</body>
+</html>
