@@ -2,7 +2,7 @@
 
 A comparison slider, the kind used for before and after. A silver basin of water shows the same white city twice: in daylight on the left of a floating leaf, at night with lit windows on the right. Drag the leaf and the line between them moves, sending ripples through both.
 
-One of twenty-four files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
+One of twenty-seven files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
 
 ## Run it
 

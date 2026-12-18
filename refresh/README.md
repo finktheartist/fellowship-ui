@@ -2,7 +2,7 @@
 
 Pull-to-refresh. An iron ring hangs from an eight-sided stone door. Pull the ring down and let go, or just tap, and blue light runs through the carving from the middle outward while the door works. The control fires `refresh` and shows itself busy for about a second and a half; your page does the real refreshing.
 
-One of twenty-four files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
+One of twenty-seven files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
 
 ## Run it
 

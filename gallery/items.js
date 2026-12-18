@@ -4,7 +4,7 @@ const GROUPS = [
  {
   "kit": "scene",
   "title": "Scenes",
-  "line": "Three set pieces, each a single control."
+  "line": "Five set pieces, each a single control."
  },
  {
   "kit": "encounter",
@@ -76,6 +76,100 @@ const ITEMS = [
    "el.state is the whole interface. el.states lists the nine names, el.label is the current one with a capital (\"Thinking\"), and that label is also the element's aria-label.",
    "It is a button, so it takes focus and a tap, Space or Enter steps to the next state. That is for looking at it; in a real app you set the state yourself.",
    "It stays silent until somebody touches it or you call el.run(). After that each state change plays its sound."
+  ]
+ },
+ {
+  "id": "ring",
+  "kit": "scene",
+  "name": "Ring",
+  "tag": "fellowship-ring",
+  "sub": "A loader that lights an inscription round a gold ring.",
+  "html": "<fellowship-ring name=\"ring\" value=\"63\"></fellowship-ring>",
+  "hint": "Tap the ring to play it through. Drag round it, or use the arrow keys, to set it by hand.",
+  "prop": "value",
+  "words": "aria",
+  "buttons": [
+   [
+    "Play",
+    "el.play()"
+   ],
+   [
+    "Empty",
+    "el.value = 0"
+   ],
+   [
+    "Half",
+    "el.value = 50"
+   ]
+  ],
+  "shape": 0.533,
+  "width": 600,
+  "mb": "1.7",
+  "wire": [
+   "Use <fellowship-ring></fellowship-ring>. Set el.value (0 to 100) from your own progress; that is silent. el.play() fills it from empty with its sounds and fires change when it closes at 100.",
+   "el.value is the whole interface. Setting it moves the fire at once, without a sound or an event, so you can drive it from a download or a job. The number in the middle and aria-valuenow follow it.",
+   "el.play() fills it from empty over five seconds, or the duration attribute, with its sounds. input fires as the number climbs and change once when the circle closes.",
+   "A tap, Space or Enter replays it, and a drag or an arrow key sets it by hand. That is for looking at it. Put the inert attribute on the element if nobody should be able to move it."
+  ]
+ },
+ {
+  "id": "gate",
+  "kit": "scene",
+  "name": "Moon Gate",
+  "tag": "fellowship-gate",
+  "sub": "A hold-to-confirm button on a gate of runes.",
+  "html": "<fellowship-gate name=\"gate\"></fellowship-gate>",
+  "hint": "Hold the star until the seventh rune lights. Press again to close it.",
+  "prop": "value",
+  "words": "aria",
+  "buttons": [
+   [
+    "Open",
+    "el.value = 1"
+   ],
+   [
+    "Close",
+    "el.value = 0"
+   ]
+  ],
+  "shape": 0.8,
+  "width": 480,
+  "mb": "0.5",
+  "wire": [
+   "Use <fellowship-gate></fellowship-gate>. It fires open after a hold of about 1.1 seconds and close on the next press. Read el.value (0 or 1) and listen for change.",
+   "A real button does the work. The picture is a canvas; over it sits an ordinary <button> with aria-pressed, whose label changes from \"Hold to open the gate\" to \"Close the gate\".",
+   "Keys. Hold Space or Enter for the same 1.1 seconds; let go early to cancel. Once it is open, one press closes it.",
+   "Events. input and change fire when it opens and when it closes, then open or close. All bubble and carry detail.value."
+  ]
+ },
+ {
+  "id": "door",
+  "kit": "scene",
+  "name": "Round Door",
+  "tag": "fellowship-door",
+  "sub": "A switch on a round green door.",
+  "html": "<fellowship-door name=\"door\"></fellowship-door>",
+  "hint": "Tap the door to roll it across.",
+  "prop": "value",
+  "words": "aria",
+  "buttons": [
+   [
+    "On",
+    "el.value = 1"
+   ],
+   [
+    "Off",
+    "el.value = 0"
+   ]
+  ],
+  "shape": 0.667,
+  "width": 520,
+  "mb": "0.6",
+  "wire": [
+   "Use <fellowship-door></fellowship-door>. Read el.value (1 on, 0 off) and listen for change.",
+   "A real button does the work. The picture is a canvas; over it sits an ordinary <button> with role=\"switch\" and aria-checked. Space or Enter works it.",
+   "Events. input and change fire on every tap. Both bubble and carry detail.value.",
+   "Setting el.value is silent, for restoring a saved state: the door rolls, with no sound and no event."
   ]
  },
  {

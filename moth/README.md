@@ -2,7 +2,7 @@
 
 A hold-to-confirm button, meant for something like "ask for help". A pale moth rests on the top of a dark stone tower inside a gold ring. Hold: the ring fills. Let go once it is full and the moth takes off and is gone. A short hold cancels. Tap the empty perch to recall it.
 
-One of twenty-four files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
+One of twenty-seven files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
 
 ## Run it
 

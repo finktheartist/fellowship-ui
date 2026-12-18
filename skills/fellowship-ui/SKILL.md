@@ -77,7 +77,7 @@ A control that runs without errors has told you nothing about how it reads.
 1. Serve the folder and run `look.mjs` on the page with one `--step` per state (`EL` is the element):
 
    ```sh
-   node look.mjs "http://localhost:8000/starter.html" --select fellowship-ring --step "at rest:" --step "rung:EL.shadowRoot.querySelector('button').click():120" --step "settled::3000"
+   node look.mjs "http://localhost:8000/starter.html" --select fellowship-handbell --step "at rest:" --step "rung:EL.shadowRoot.querySelector('button').click():120" --step "settled::3000"
    ```
 
 2. Open the sheet and read each frame. Is every state a good picture? Do the parts line up where they meet? Is anything cut off in a straight line?

@@ -2,7 +2,7 @@
 
 A hold-to-confirm button for something destructive, with undo. A timber dam holds a mountain pool above a valley of forges and a water wheel. Pull the ring at the top upward and let go: the dam gives way, water pours through, the wheel spins up and the fires go out. The control keeps a made-up queue of five items; breaking the dam clears it, and Undo returns the same five in order.
 
-One of twenty-four files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
+One of twenty-seven files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
 
 ## Run it
 

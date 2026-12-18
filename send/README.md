@@ -2,7 +2,7 @@
 
 A send button. A red glass arrow sits beside four small beacon towers. Press it and it fires `send`, then the four towers catch light one after another, about a second in all. When the last is lit the value becomes 1, the status reads "Sent" and the fires settle to embers. Press again to send again.
 
-One of twenty-four files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
+One of twenty-seven files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
 
 ## Run it
 

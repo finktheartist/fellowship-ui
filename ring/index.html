@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fellowship: Ring</title>
+<link rel="stylesheet" href="../gallery/page.css">
+</head>
+<body class="one">
+<main style="--wide:600px">
+  <h1>Ring</h1>
+  <p class="sub">A loader that lights an inscription round a gold ring. <code>&lt;fellowship-ring&gt;</code></p>
+  <form>
+    <fellowship-ring id="el" name="ring" value="63"></fellowship-ring>
+  </form>
+  <p class="said" aria-live="polite"></p>
+  <p class="hint">Tap the ring to play it through. Drag round it, or use the arrow keys, to set it by hand.</p>
+  <p class="hint acts"><button type="button" class="act" onclick="el.play()">Play</button> <button type="button" class="act" onclick="el.value = 0">Empty</button> <button type="button" class="act" onclick="el.value = 50">Half</button></p>
+  <p class="hint"><button type="button" class="act" data-sound aria-pressed="true">Sound on</button></p>
+  <p class="hint back"><a href="../gallery/">All twenty-seven</a> · <a href="https://github.com/finktheartist/fellowship-ui/blob/main/ring/README.md">Docs</a></p>
+</main>
+<script src="ring.js"></script>
+<script src="../gallery/sound.js"></script>
+<script>
+// This page's own wiring. The control is all in ring.js.
+// ?embed=1 hides the heading, the hint and the readout.
+const el = document.getElementById('el'), said = document.querySelector('.said');
+if (new URLSearchParams(location.search).get('embed') === '1') document.documentElement.classList.add('embed');
+const words = () => el.getAttribute('aria-valuetext');
+const say = (why) => { said.textContent = ''; const b = document.createElement('b'); b.textContent = why; said.append(b, ' \u00a0value: ' + el.value + (words() ? ' \u00a0\u00b7\u00a0 ' + words() : '')); };
+for (const type of ["input","change","refresh","send","archive","restore","block","allow","rally","stand-down","confirm","reset-ring","ended","elapsed","separate","merge","close","open","recall","request-help","clear-queue"]) el.addEventListener(type, () => say(type));
+el.addEventListener('statechange', () => say(said.firstChild?.textContent || 'ready'));
+document.querySelector('form').addEventListener('submit', (e) => e.preventDefault());
+say('ready');
+</script>
+</body>
+</html>

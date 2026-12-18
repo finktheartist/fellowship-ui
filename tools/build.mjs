@@ -50,6 +50,16 @@ const eye = {
   cuts: cutsIn(text('src/eye/element.js')), fonts: [],
 };
 
+// ---- The ring: a gold band drawn in WebGL 2, with three flat pictures for where that is missing.
+const ring = {
+  kit: 'ring', kind: 'ring', files: ['src/ring/gold.js', 'src/ring/sound.js', 'src/ring/ring.js'],
+  art: ['sky.webp', 'inner.png', 'outer.png', 'cold.webp', 'fire.webp', 'cut.webp'],
+  cuts: ['ring_wake', 'ring_kindle', 'ring_hollow', 'ring_seal'], fonts: ['Cinzel'],
+};
+
+// ---- The two doors: a few rendered pictures each, moved on a 2D canvas.
+const door = (kind, art, cuts) => ({ kit: 'doors', kind, files: ['src/doors/kit.js', `src/doors/${kind}.js`], art: art.split(' ').map((n) => n + '.webp'), cuts: cuts.split(' '), fonts: [] });
+
 // ---- The six encounters: painted plates lit through a relief mesh. Each needs two height maps.
 const WONDER = {
   sword: ['bare reforged', 'a reforged', 'iron snap'], glass: ['b', 'b b', 'knock hasp brass_pick'], bread: ['c wrapper', 'c wrapper', 'leaf damp'],
@@ -69,6 +79,9 @@ const wonder = (kind, i) => {
 export const CONTROLS = {
   council: oaths('council', 'wood gloves atlas oathknob sword bow axe rod buckler dagger sling spear vowring'),
   eye,
+  ring,
+  gate: door('gate', 'portico moonstone starlit', 'stone slide wax_seat brass_pick'),
+  door: door('door', 'hearth door', 'key_latch hinges damp stone-b'),
   river: oaths('river', 'valley longboat ash-oar'),
   ...Object.fromEntries('bell reveal type refresh timer music stereo rain send focus lock archive ward gallop furnace rally'.split(' ').map((k) => [k, hardware(k)])),
   ...Object.fromEntries(Object.keys(WONDER).map((k, i) => [k, wonder(k, i)])),

@@ -2,7 +2,7 @@
 
 A seek bar. An amber disc slides along an oak bough wound with leaves, over a strip of tick marks. Tap the disc to play or pause, slide it to seek. The tune is thirty seconds of harp, played by the control itself; it fires `ended` when it reaches the end.
 
-One of twenty-four files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
+One of twenty-seven files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
 
 ## Run it
 

@@ -2,7 +2,7 @@
 
 A switch for light and dark mode. A glass phial wound with silver holds a small white star. Lift the stopper, or tap, and the light comes out of the bottle: the control puts the class `day` on `<html>` and your page's own styles do the rest. Draw the stopper back down to seal it.
 
-One of twenty-four files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
+One of twenty-seven files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
 
 ## Run it
 

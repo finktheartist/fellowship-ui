@@ -1,6 +1,6 @@
 # The Fellowship
 
-Twenty-four ordinary UI controls, each built as a prop from a fantasy film. The notifications switch is a brass bell with a felt damper. The volume slider is a sluice gate. Hold to confirm drops a gold band into a pit of fire. The nine-step stepper is nine people around a table, and each one lays down an offering and says a line. Under every prop is a real control, so they work with a keyboard.
+Twenty-seven ordinary UI controls, each built as a prop from a fantasy film. The notifications switch is a brass bell with a felt damper. The volume slider is a sluice gate. Hold to confirm drops a gold band into a pit of fire. The nine-step stepper is nine people around a table, and each one lays down an offering and says a line. Under every prop is a real control, so they work with a keyboard.
 
 Each one is a single file that defines a custom element, with its artwork and sound inside it, so there is nothing else to fetch. No dependencies, no build step for you. The code is MIT licensed. See [sound credits](SOUND-CREDITS.md) for the embedded audio.
 
@@ -10,16 +10,19 @@ By [Justin Finkelman](https://finktheartist.tech) · [@crtvTeknologist on X](htt
 
 This is an unofficial study inspired by fantasy films. It is not affiliated with or endorsed by any film, studio, author or estate.
 
-## The twenty-four
+## The twenty-seven
 
 ### Scenes
 
-Three set pieces, each a single control.
+Five set pieces, each a single control.
 
 | | element | what it is |
 |---|---|---|
 | [Council](council/) | `<fellowship-council>` | A round table seen from above with nine people seated around it. Each step, the next one lays an offering on the table (sword, bow, axe, staff, shield, dagger, sling, spear, ring) and says a line out loud. The value is how many have pledged, 0 to 9. |
 | [Eye](eye/) | `<fellowship-eye>` | A burning eye inside a glass ball that shows what an AI agent is doing. Nine states: idle, listening, thinking, tool, speaking, waiting, done, error and asleep. Each has its own movement, colour and sound. |
+| [Ring](ring/) | `<fellowship-ring>` | A loader from 0 to 100. A gold ring floats over its shadow with a line of lettering cut into each wall. Fire travels round it and the letters it has passed stay lit, along the inside for the first half and the outside for the second. The percentage is read in the middle. |
+| [Moon Gate](gate/) | `<fellowship-gate>` | A hold-to-confirm button. Two leaves of dark stone stand in a carved arch between two silver trees. Hold the star and seven runes on the arch light one by one; keep holding until the last and the leaves part on a moonlit valley. A press closes it. |
+| [Round Door](door/) | `<fellowship-door>` | A two-state switch. A round green door with a brass knob rolls from one end of an oak board to the other, under a roof of turf and flowers. On, it uncovers a leaded window with the hearth lit behind it; off, it covers the window and uncovers a silver moon. |
 
 ### Encounters
 
@@ -74,7 +77,7 @@ python3 -m http.server 8000     # from this folder
 # open http://localhost:8000/
 ```
 
-That opens the gallery with all twenty-four live. Each folder also has its own demo page. Turn the sound on.
+That opens the gallery with all twenty-seven live. Each folder also has its own demo page. Turn the sound on.
 
 ## Use one
 
@@ -84,7 +87,7 @@ Each is a single file that defines an element. Install it with the shadcn CLI, w
 npx shadcn add finktheartist/fellowship-ui/bell
 npx shadcn add finktheartist/fellowship-ui/furnace
 npx shadcn add finktheartist/fellowship-ui/council
-# ...eye, sword, glass, bread, pool, moth, dam, reveal, type, refresh, timer, music, stereo, rain, send, focus, lock, archive, ward, gallop, rally
+# ...eye, ring, gate, door, sword, glass, bread, pool, moth, dam, reveal, type, refresh, timer, music, stereo, rain, send, focus, lock, archive, ward, gallop, rally
 ```
 
 Or copy the file into your project by hand. Then load it with a plain script tag (not `type="module"`) and use its element:
@@ -102,9 +105,9 @@ Or copy the file into your project by hand. Then load it with a plain script tag
 
 Each folder's README lists the attributes, properties and events. All of them fire `input` and `change`, and all but the Eye have a numeric `value`.
 
-- **Size.** A control fills the width it is given, up to its own limit (340 pixels for a mechanism, 560 for an encounter, 520 for the Eye, 620 for the Council), and keeps its shape.
+- **Size.** A control fills the width it is given, up to its own limit (340 pixels for a mechanism, 560 for an encounter, and from 480 to 620 for the five scenes), and keeps its shape.
 - **Forms.** The sixteen mechanisms are form-associated: give one a `name` and its number is sent with the form. The others are not; read their value.
-- **Weight.** The files are between 0.7 and 4.6 MB because the pictures and sounds are inside them. Load only the ones a page uses, and add the script when the control is about to be shown. The gallery does this.
+- **Weight.** The files are between 0.5 and 4.6 MB because the pictures and sounds are inside them. Load only the ones a page uses, and add the script when the control is about to be shown. The gallery does this.
 - **How the files share.** Each file carries a small core. The first one loaded sets `window.Fellowship` and the others join it, so a page has one sound switch, one audio context and one lighting pass however many files it loads.
 - **Sound.** Every control makes sound, and only after a tap or a key press. `window.Fellowship.muted = true` silences all of them. The demo pages remember your choice on this device; the controls themselves store nothing.
 - **Light and dark.** They are made for a dark page. Star-glass is a theme switch: it puts the class `day` on `<html>`, and the gallery shows what a light theme under `:root.day` looks like.
@@ -130,7 +133,7 @@ Or copy the folder into your agent's skills folder by hand (for Claude Code, `~/
 
 ## Working on this repo
 
-- `src/` is the source, one folder per kit: `hardware` (the mechanisms), `wonders` (the encounters), `oaths` (the Council) and `eye`. `art/`, `sound/` and `fonts/` hold what gets stamped in. `node tools/build.mjs` writes every control file and the skill's copy of the core. `node tools/build.mjs --check` exits 1 if any file is out of date.
+- `src/` is the source, one folder per kit: `hardware` (the mechanisms), `wonders` (the encounters), `oaths` (the Council), `eye`, `ring` and `doors` (the Moon Gate and the Round Door). `art/`, `sound/` and `fonts/` hold what gets stamped in. `node tools/build.mjs` writes every control file and the skill's copy of the core. `node tools/build.mjs --check` exits 1 if any file is out of date.
 - `tools/spec.mjs` says what each control is. `node tools/docs.mjs` writes every folder's `README.md` and `index.html`, `gallery/items.js`, `registry.json` and `llms.txt` from it, so edit the spec and not those files.
 - `node tools/test.mjs http://localhost:8000/` drives every control with real touch and key events at phone width, checks values, events, form data, reset, sideways scroll and reduced motion, and exits 1 on a failure. It needs Chrome or Chromium (`CHROME=...` if it is somewhere unusual).
 - `node tools/shot.mjs URL OUT` saves a full-page screenshot.
@@ -141,12 +144,12 @@ Or copy the folder into your agent's skills folder by hand (for Claude Code, `~/
 - **Made for a dark page.** On a light or coloured background the soft shadows show as a dark smudge, except under the `day` theme the set was drawn for.
 - **The prop is the control.** There is no theme, slot or colour option, and the words are English.
 - **They demonstrate; they do not do.** Send sends nothing, Lock locks nothing, Archive moves no files. Each fires an event and the work is yours. The Playhead plays its own tune, not your audio.
-- **A touch that starts on the Council or an encounter does not scroll the page,** because turning and dragging are how they work.
-- **Heavy.** A page with all twenty-four is about 42 MB of script.
-- **WebGL 2 for the moving light.** Without it everything still works: the Eye shows a still picture for each state and the rest are drawn without the moving highlights.
+- **A touch that starts on the Council, the Ring, the Moon Gate or an encounter does not scroll the page,** because turning and dragging are how they work.
+- **Heavy.** A page with all twenty-seven is about 45 MB of script.
+- **WebGL 2 for the moving light.** Without it everything still works: the Eye shows a still picture for each state, the Ring is a flat picture that does not turn, and the rest are drawn without the moving highlights. The Moon Gate and the Round Door do not use it.
 
 ## License
 
 [MIT](LICENSE) for code. [SFX by elevenlabs.io](https://elevenlabs.io/). Embedded audio, including the nine spoken lines, is excluded from MIT. Keep the credit with your implementation and see [sound credits](SOUND-CREDITS.md) for sources and usage.
 
-The mechanisms are original 3D models made for this project. The paintings were generated for this project with film stills as reference for material and colour; [making-of/prompts.md](making-of/prompts.md) has every prompt and says where references were attached. No film frame or film recording is in this repo, and no actor's voice was cloned. The reflections use the Courtyard HDR by Greg Zaal ([CC0](https://polyhaven.com/a/courtyard)), and the height maps were estimated with [Depth Anything V2](https://huggingface.co/depth-anything/Depth-Anything-V2-Large-hf). The typefaces are [Cinzel](https://fonts.google.com/specimen/Cinzel) by Natanael Gama, [IM Fell English](https://fonts.google.com/specimen/IM+Fell+English) by Igino Marini and [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) by Georg Duffner, all under the SIL Open Font License; the licences are in `fonts/`.
+The mechanisms, the Moon Gate and the Round Door are original 3D models made for this project. The paintings were generated for this project with film stills as reference for material and colour; [making-of/prompts.md](making-of/prompts.md) has every prompt and says where references were attached. No film frame or film recording is in this repo, and no actor's voice was cloned. The reflections use the Courtyard HDR by Greg Zaal ([CC0](https://polyhaven.com/a/courtyard)), and the height maps were estimated with [Depth Anything V2](https://huggingface.co/depth-anything/Depth-Anything-V2-Large-hf). The typefaces are [Cinzel](https://fonts.google.com/specimen/Cinzel) by Natanael Gama, [IM Fell English](https://fonts.google.com/specimen/IM+Fell+English) by Igino Marini and [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) by Georg Duffner, all under the SIL Open Font License; the licences are in `fonts/`. The lettering on the Ring is a transcription of two original English lines set in [Tengwar Annatar Italic](https://github.com/luxcem/ttf-tengwar-annatar) by Johan Winge. Only those two rendered lines are in this repo, not the font, which is free for non-commercial use; read its terms before using the Ring in something you sell.

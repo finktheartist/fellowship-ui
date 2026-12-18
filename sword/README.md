@@ -2,7 +2,7 @@
 
 A two-state switch, meant for something like "merge these changes". A broken sword lies on red velvet, its two halves glowing where they snapped. Slide the hilt toward the tip, or tap the blade, and the halves meet: the seam flashes white, sparks fly and it cools to one clean blade. Tap again and it comes apart.
 
-One of twenty-four files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
+One of twenty-seven files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
 
 ## Run it
 

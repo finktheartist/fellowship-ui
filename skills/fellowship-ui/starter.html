@@ -10,7 +10,7 @@
 </style>
 </head>
 <body>
-<form><fellowship-ring name="ring"></fellowship-ring></form>
+<form><fellowship-handbell name="ring"></fellowship-handbell></form>
 <script>
 // The three tables core.js reads. The shipped controls carry theirs as data URIs (tools/build.mjs stamps them in);
 // paths work too, apart from the sounds, which the player decodes from data URIs. This page fills CUTS when it loads.
@@ -31,7 +31,7 @@ const SOUND = fetch('art/belfry.mp3').then((r) => r.blob()).then((b) => new Prom
 let player, on = !window.Fellowship.muted;
 onSound((sound) => { on = sound; if (!sound) player?.stop(); });   // the page-wide switch: Fellowship.muted = true
 
-class FellowshipRing extends HTMLElement {
+class FellowshipHandbell extends HTMLElement {
   static formAssociated = true;
   constructor() {
     super();
@@ -72,7 +72,7 @@ class FellowshipRing extends HTMLElement {
     g.save(); g.translate(210, 38); g.rotate(this.angle * 0.32); g.drawImage(bell, -78, -8, 156, 164); g.restore();   // the bell hangs from its top
   }
 }
-customElements.define('fellowship-ring', FellowshipRing);
+customElements.define('fellowship-handbell', FellowshipHandbell);
 })();
 </script>
 </body>

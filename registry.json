@@ -50,6 +50,74 @@
       "docs": "Eye is a plain script that registers a custom element. Load /fellowship-ui/eye.js with a script tag (not a module), then use <fellowship-eye></fellowship-eye>. Set el.state to idle, listening, thinking, tool, speaking, waiting, done, error or asleep from your own agent. It fires change with detail.state. More: https://fellowship-ui.vercel.app"
     },
     {
+      "name": "ring",
+      "type": "registry:file",
+      "title": "The Fellowship: Ring",
+      "description": "A loader from 0 to 100. A gold ring floats over its shadow with a line of lettering cut into each wall. Fire travels round it and the letters it has passed stay lit, along the inside for the first half and the outside for the second. The percentage is read in the middle. One file of about 1.7 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-ring>.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "fantasy",
+        "animation",
+        "sound",
+        "loader",
+        "progress",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "ring/ring.js",
+          "type": "registry:file",
+          "target": "~/public/fellowship-ui/ring.js"
+        }
+      ],
+      "docs": "Ring is a plain script that registers a custom element. Load /fellowship-ui/ring.js with a script tag (not a module), then use <fellowship-ring></fellowship-ring>. Set el.value (0 to 100) from your own progress; that is silent. el.play() fills it from empty with its sounds and fires change when it closes at 100. More: https://fellowship-ui.vercel.app"
+    },
+    {
+      "name": "gate",
+      "type": "registry:file",
+      "title": "The Fellowship: Moon Gate",
+      "description": "A hold-to-confirm button. Two leaves of dark stone stand in a carved arch between two silver trees. Hold the star and seven runes on the arch light one by one; keep holding until the last and the leaves part on a moonlit valley. A press closes it. One file of about 0.5 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-gate>.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "fantasy",
+        "animation",
+        "sound",
+        "button",
+        "hold",
+        "confirm"
+      ],
+      "files": [
+        {
+          "path": "gate/gate.js",
+          "type": "registry:file",
+          "target": "~/public/fellowship-ui/gate.js"
+        }
+      ],
+      "docs": "Moon Gate is a plain script that registers a custom element. Load /fellowship-ui/gate.js with a script tag (not a module), then use <fellowship-gate></fellowship-gate>. It fires open after a hold of about 1.1 seconds and close on the next press. Read el.value (0 or 1) and listen for change. More: https://fellowship-ui.vercel.app"
+    },
+    {
+      "name": "door",
+      "type": "registry:file",
+      "title": "The Fellowship: Round Door",
+      "description": "A two-state switch. A round green door with a brass knob rolls from one end of an oak board to the other, under a roof of turf and flowers. On, it uncovers a leaded window with the hearth lit behind it; off, it covers the window and uncovers a silver moon. One file of about 0.6 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-door>.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "fantasy",
+        "animation",
+        "sound",
+        "switch",
+        "toggle"
+      ],
+      "files": [
+        {
+          "path": "door/door.js",
+          "type": "registry:file",
+          "target": "~/public/fellowship-ui/door.js"
+        }
+      ],
+      "docs": "Round Door is a plain script that registers a custom element. Load /fellowship-ui/door.js with a script tag (not a module), then use <fellowship-door></fellowship-door>. Read el.value (1 on, 0 off) and listen for change. More: https://fellowship-ui.vercel.app"
+    },
+    {
       "name": "sword",
       "type": "registry:file",
       "title": "The Fellowship: Reforged",

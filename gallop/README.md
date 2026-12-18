@@ -2,7 +2,7 @@
 
 A speed slider, the kind a video player has. A silver clockwork horse runs above a rail with a jewel on it. Drag the jewel and the horse gallops slower or faster, from half speed to double, its hoofbeats keeping time with its feet. Tap the horse to run it again.
 
-One of twenty-four files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
+One of twenty-seven files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
 
 ## Run it
 

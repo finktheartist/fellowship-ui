@@ -2,7 +2,7 @@
 
 A balance slider. A jewelled clasp slides along a bridle strap between two gilded horse heads. As it moves, hoofbeats pan from one speaker to the other, so you hear where it is.
 
-One of twenty-four files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
+One of twenty-seven files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
 
 ## Run it
 

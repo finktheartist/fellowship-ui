@@ -2,7 +2,7 @@
 
 A three-way choice, meant for text size. Three ivory keys stand on a gilded base, each cut with a larger letter A. Press one and the lamp under it lights: 85%, 100% or 125%. The control only reports the choice; your page applies it.
 
-One of twenty-four files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
+One of twenty-seven files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
 
 ## Run it
 

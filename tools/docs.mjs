@@ -15,7 +15,7 @@ const put = (rel, next) => {
 // File sizes are quoted to the nearest 0.1 MB, so a rebuild that moves a few bytes does not make the docs stale.
 const mb = (id) => (statSync(join(root, id, id + '.js')).size / 1048576).toFixed(1);
 const table = (head, rows) => `| ${head.join(' | ')} |\n|${head.map(() => '---').join('|')}|\n` + rows.map((r) => `| ${r.join(' | ')} |`).join('\n');
-const WORDS = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty twenty-one twenty-two twenty-three twenty-four twenty-five'.split(' ');
+const WORDS = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty twenty-one twenty-two twenty-three twenty-four twenty-five twenty-six twenty-seven twenty-eight'.split(' ');
 const COUNT = WORDS[SPEC.length], Count = COUNT[0].toUpperCase() + COUNT.slice(1);
 const plain = (s) => s.replace(/\*\*/g, '').replace(/`/g, '');
 const width = (c) => c.width || KITS[c.kit].width, shape = (c) => c.shape || KITS[c.kit].shape;
@@ -117,7 +117,7 @@ if (new URLSearchParams(location.search).get('embed') === '1') document.document
 const words = () => ${c.kit === 'mechanism' ? 'el.status' : c.id === 'eye' ? 'el.label' : c.id === 'council' ? "(el.value ? el.lines[el.value - 1][1] : 'No pledges yet')" : c.kit === 'scene' ? "el.getAttribute('aria-valuetext')" : "''"};
 const say = (why) => { said.textContent = ''; const b = document.createElement('b'); b.textContent = why; said.append(b, ' \\u00a0${prop(c)}: ' + el.${prop(c)} + (words() ? ' \\u00a0\\u00b7\\u00a0 ' + words() : '')); };
 for (const type of ${JSON.stringify(EVENTS)}) el.addEventListener(type, () => say(type));
-${c.kit === 'mechanism' ? "el.addEventListener('readout', () => say(said.firstChild?.textContent || 'ready'));" : c.id === 'council' || c.id === 'river' ? "el.addEventListener('statechange', () => say(said.firstChild?.textContent || 'ready'));" : ''}
+${c.kit === 'mechanism' ? "el.addEventListener('readout', () => say(said.firstChild?.textContent || 'ready'));" : c.kit === 'scene' && c.id !== 'eye' ? "el.addEventListener('statechange', () => say(said.firstChild?.textContent || 'ready'));" : ''}
 document.querySelector('form').addEventListener('submit', (e) => e.preventDefault());
 say('ready');
 </script>

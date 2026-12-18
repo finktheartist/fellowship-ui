@@ -2,7 +2,7 @@
 
 Slide to archive. A small sailing boat sits at the left of a strip of sea held by two gilded wings. Drag it to the right, or tap, and it sails across: archived. For five seconds the status reads "Undo"; tap during that time, or any time after, and it sails back.
 
-One of twenty-four files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
+One of twenty-seven files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
 
 ## Run it
 

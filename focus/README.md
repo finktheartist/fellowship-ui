@@ -4,7 +4,7 @@ An on/off switch for a quiet mode. A crescent moon sits at one end of a track of
 
 It also does something real to the other controls from this set on the same page: a Playhead that is playing pauses, and a Timer finishes without its chime. Taps and other sounds still play.
 
-One of twenty-four files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
+One of twenty-seven files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
 
 ## Run it
 

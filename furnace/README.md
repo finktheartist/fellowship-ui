@@ -2,7 +2,7 @@
 
 A hold-to-confirm button, for something you do not want done by accident. A plain gold band hangs over a pit of molten rock. Hold it for about a second and it is released: it turns as it falls and is gone, and `confirm` fires. Let go early and it stays where it was. Afterwards, a tap puts a new band back.
 
-One of twenty-four files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
+One of twenty-seven files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
 
 ## Run it
 

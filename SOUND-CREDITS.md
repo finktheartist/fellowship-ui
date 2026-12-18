@@ -25,6 +25,10 @@ Forty-one short cues are cut from recordings in the ElevenLabs sound effects lib
 | [Water splash](https://elevenlabs.io/sound-effects/water-splash) | the pool |
 | [Wind chime](https://elevenlabs.io/sound-effects/wind-chime) | rain |
 
+## The Ring
+
+The Ring has four recordings of its own, each a mix made for it and not a cut from the library. Under them are effects generated with ElevenLabs for two earlier sets: a lighter's flame, the pick-up of a small brass object, a bed of embers and one metal strike. Over those is original synthesis: the low voices that rise as the ring fills, the struck note when it closes, the crackle and the room.
+
 ## Voices
 
 The Council speaks nine lines. Each was generated with an ElevenLabs stock voice and the `eleven_v4` model: George, Daniel, Callum, Bill, Brian, Harry, Charlie, Liam and Will, in seat order. No actor's voice was cloned and no recording from a film was sampled.

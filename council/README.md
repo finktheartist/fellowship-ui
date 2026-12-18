@@ -4,7 +4,7 @@ A stepper with nine steps. A round walnut table is seen from above with nine peo
 
 Turn the dial clockwise to advance and back to withdraw, tap the centre for the next pledge, or tap a seat to jump to it. `el.play()` runs all nine in order.
 
-One of twenty-four files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
+One of twenty-seven files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
 
 ## Run it
 

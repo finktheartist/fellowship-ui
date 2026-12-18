@@ -2,7 +2,7 @@
 
 A lock and unlock switch. Two iron jaws studded with spikes meet over a brass keyhole. Tap the keyhole, or pull the jaws apart from the middle, and the key turns and they slide apart, showing red light inside. Tap again and they bite shut.
 
-One of twenty-four files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
+One of twenty-seven files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
 
 ## Run it
 

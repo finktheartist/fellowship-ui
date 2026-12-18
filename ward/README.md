@@ -2,7 +2,7 @@
 
 A block and allow switch. A narrow stone bridge crosses a gap, with a crystal-headed staff standing over the middle. Press and the staff comes down in the middle: the bridge parts, the two halves pull back and a dome of cold blue light stands in the gap. Press again and the bridge is whole.
 
-One of twenty-four files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
+One of twenty-seven files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
 
 ## Run it
 

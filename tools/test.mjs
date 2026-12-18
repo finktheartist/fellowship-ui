@@ -82,6 +82,39 @@ const DRIVE = {
     await ev(`${EL}.stop()`); await sleep(300); check('eye: el.stop() returns to idle', (await value()) === 'idle', await value());
     check('eye: el.states lists the nine', (await ev(`${EL}.states.join(' ')`)) === 'idle listening thinking tool speaking waiting done error asleep');
   },
+  async ring() {
+    await ev(`${EL}.value = 40`); await sleep(300);
+    check('ring: el.value = 40 sets it, the number and aria-valuenow, with no event', (await value()) === '40' && (await attr('output', 'aria-valuenow')) === '40' && (await ev(`${EL}.querySelector('output span').textContent`)) === '40' && (await fired('input')) === 0 && (await fired('change')) === 0, `value ${await value()}, input x${await fired('input')}`);
+    await focus(); await key('ArrowRight'); check('ring: Arrow Right adds 1 and fires input and change', (await value()) === '41' && (await fired('input')) === 1 && (await fired('change')) === 1, `value ${await value()}, change x${await fired('change')}`);
+    await key('End'); check('ring: End closes it at 100', (await value()) === '100' && (await ev(`__d.change.value`)) === 100, await value());
+    await key('Home'); check('ring: Home empties it', (await value()) === '0', await value());
+    await ev(`${EL}.setAttribute('value', '25')`); await sleep(300); check('ring: the value attribute drives it too', (await value()) === '25', await value());
+    const before = await fired('change'), [x0, y0] = await at('button', 0.5, 0.08), [x1, y1] = await at('button', 0.97, 0.5); await swipe(x0, y0, x1, y1);
+    check('ring: dragging round to the right-hand side sets about half, and change fires on letting go', Number(await value()) > 38 && Number(await value()) < 62 && (await fired('change')) === before + 1, `value ${await value()}, change x${(await fired('change')) - before}`);
+    await ev(`${EL}.setAttribute('duration', '0.6'); ${EL}.play()`); const closed = await until(async () => (await value()) === '100', 4000);
+    check('ring: el.play() fills it from empty in the time the duration attribute gives, and fires change at 100', closed && (await ev(`__d.change.value`)) === 100, await value());
+    await ev(`${EL}.removeAttribute('duration')`); await tap('button');
+    check('ring: a tap replays it from empty', (await ev(`${EL}.playing`)) === true && Number(await value()) < 100, await value());
+    await ev(`${EL}.value = 63`); await sleep(200);
+    check('ring: setting the value stops a run', (await ev(`${EL}.playing`)) === false && (await value()) === '63', await value());
+  },
+  async gate() {
+    await hold('button', 350); check('gate: a short hold does nothing', (await value()) === '0' && (await fired('open')) === 0, await value());
+    await hold('button', 1500); check('gate: holding the star opens it and fires open, input and change', (await value()) === '1' && (await fired('open')) === 1 && (await fired('change')) === 1 && (await fired('input')) === 1 && (await attr('button', 'aria-pressed')) === 'true', `value ${await value()}, open x${await fired('open')}`);
+    await tap('button'); check('gate: a press closes it and fires close', (await value()) === '0' && (await fired('close')) === 1 && (await attr('button', 'aria-label')) === 'Hold to open the gate', await value());
+    await focus(); await key(' ', 1400); check('gate: holding Space opens it', (await value()) === '1' && (await fired('open')) === 2, await value());
+    const before = await fired('change'); await ev(`${EL}.value = 0`); await sleep(300);
+    check('gate: el.value = 0 closes it with no event', (await value()) === '0' && (await fired('change')) === before && (await attr('button', 'aria-pressed')) === 'false', await value());
+    await ev(`${EL}.setAttribute('value', '1')`); await sleep(300); check('gate: the value attribute drives it too', (await value()) === '1', await value());
+    await ev(`${EL}.value = 0`); await sleep(300);
+  },
+  async door() {
+    await tap('button'); check('door: a tap rolls it shut and fires input and change', (await value()) === '0' && (await fired('change')) === 1 && (await fired('input')) === 1 && (await attr('button', 'aria-checked')) === 'false', `value ${await value()}, change x${await fired('change')}`);
+    await focus(); await key(' '); check('door: Space rolls it back', (await value()) === '1' && (await ev(`__d.change.value`)) === 1, await value());
+    const before = await fired('change'); await ev(`${EL}.value = 0`); await sleep(300);
+    check('door: el.value = 0 sets it with no event', (await value()) === '0' && (await fired('change')) === before, await value());
+    await ev(`${EL}.setAttribute('value', '1')`); await sleep(300); check('door: the value attribute drives it too', (await value()) === '1' && (await attr('button', 'aria-checked')) === 'true', await value());
+  },
   async river() {
     await focus(''); await key('ArrowRight'); check('river: Arrow Right rows 5 upstream', (await value()) === '5' && (await fired('change')) === 1, await value());
     await key('End'); check('river: End goes to the far bank', (await value()) === '100', await value());

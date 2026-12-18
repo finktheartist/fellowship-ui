@@ -2,7 +2,7 @@
 
 An on/off switch, meant for notifications. A brass bell hangs in an arch of oak and green enamel. Tap it and a red felt damper rises against the rim and it goes quiet; tap again and the damper drops and the bell swings and rings.
 
-One of twenty-four files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
+One of twenty-seven files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
 
 ## Run it
 

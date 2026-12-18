@@ -2,7 +2,7 @@
 
 A countdown timer set on a dial. A leaf points at the rim of a bronze wheel; turn it to set five-minute steps up to an hour, with the minutes shown in the middle. Tap the middle to start and to pause. It chimes and fires `elapsed` when the time runs out.
 
-One of twenty-four files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
+One of twenty-seven files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
 
 ## Run it
 

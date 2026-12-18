@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fellowship: Moon Gate</title>
+<link rel="stylesheet" href="../gallery/page.css">
+</head>
+<body class="one">
+<main style="--wide:480px">
+  <h1>Moon Gate</h1>
+  <p class="sub">A hold-to-confirm button on a gate of runes. <code>&lt;fellowship-gate&gt;</code></p>
+  <form>
+    <fellowship-gate id="el" name="gate"></fellowship-gate>
+  </form>
+  <p class="said" aria-live="polite"></p>
+  <p class="hint">Hold the star until the seventh rune lights. Press again to close it.</p>
+  <p class="hint acts"><button type="button" class="act" onclick="el.value = 1">Open</button> <button type="button" class="act" onclick="el.value = 0">Close</button></p>
+  <p class="hint"><button type="button" class="act" data-sound aria-pressed="true">Sound on</button></p>
+  <p class="hint back"><a href="../gallery/">All twenty-seven</a> · <a href="https://github.com/finktheartist/fellowship-ui/blob/main/gate/README.md">Docs</a></p>
+</main>
+<script src="gate.js"></script>
+<script src="../gallery/sound.js"></script>
+<script>
+// This page's own wiring. The control is all in gate.js.
+// ?embed=1 hides the heading, the hint and the readout.
+const el = document.getElementById('el'), said = document.querySelector('.said');
+if (new URLSearchParams(location.search).get('embed') === '1') document.documentElement.classList.add('embed');
+const words = () => el.getAttribute('aria-valuetext');
+const say = (why) => { said.textContent = ''; const b = document.createElement('b'); b.textContent = why; said.append(b, ' \u00a0value: ' + el.value + (words() ? ' \u00a0\u00b7\u00a0 ' + words() : '')); };
+for (const type of ["input","change","refresh","send","archive","restore","block","allow","rally","stand-down","confirm","reset-ring","ended","elapsed","separate","merge","close","open","recall","request-help","clear-queue"]) el.addEventListener(type, () => say(type));
+el.addEventListener('statechange', () => say(said.firstChild?.textContent || 'ready'));
+document.querySelector('form').addEventListener('submit', (e) => e.preventDefault());
+say('ready');
+</script>
+</body>
+</html>

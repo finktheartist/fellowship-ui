@@ -4,7 +4,7 @@ A status light for an AI agent. A burning eye sits inside a glass ball and shows
 
 Set `el.state` from your own agent. A tap or Space steps to the next state, which is there so you can look at all nine; `el.run()` plays one made-up turn from listening to done.
 
-One of twenty-four files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
+One of twenty-seven files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
 
 ## Run it
 

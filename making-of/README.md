@@ -44,18 +44,30 @@ Each person says one line. The nine lines were generated with ElevenLabs stock v
 
 The Eye is a shader. The iris is a procedural texture baked once to a picture, the fire is drawn per frame from the state the eye is in, and the glass ball refracts it and reflects the same courtyard sky. Each of the nine states is a set of numbers (how wide the pupil is, how bright, what colour, how fast the fire turns), and a change of state eases from one set to the next. The nine still pictures in the file are what it shows when WebGL is not available.
 
-## 5. Sound
+## 5. The ring
 
-Every effect is a short cut from the ElevenLabs sound effects library: one horse gallop gives three hoofbeats, a chest gives the clasps, hinges and lock tumblers. The cuts are played by a small sample player with pitch, pan and level per note, so one harp note becomes a three-note phrase for "speaking" and a low one for "asleep". The sources are listed in [SOUND-CREDITS.md](../SOUND-CREDITS.md).
+The Ring is a mesh and a shader, with no picture of a ring anywhere in it. The cross-section of a comfort-fit band is revolved through 512 steps and shaded as polished gold: the same courtyard sky, five fixed studio lights, and on the inside wall a second bounce off the wall opposite.
 
-## 6. What changed on the way
+The lettering is two lines of original English, "The fire sleeps beneath the gold" on the inside and "Gold remembers what the fire has written" on the outside, transcribed into Tengwar and set in Johan Winge's Tengwar Annatar Italic. Each line was rendered once to a long strip. The shader reads that strip three ways: as a groove that bends the surface, as soot in the groove, and as the place where the fire shows through once the value has passed it.
+
+An earlier version was rendered in Blender as three pictures (cold gold, lit gold and the letters alone) with the fire wiped across them. Those three pictures are still in the file, and are what you see when WebGL is not available.
+
+## 6. The two doors
+
+The Moon Gate and the Round Door come from an earlier pass, before the mechanisms had their moving light. They are 3D models built by script in Blender, like the mechanisms, but each is only a few flat renders moved on a plain canvas: the gate is its arch, its two leaves and the same leaves with the inlay lit; the door is its board and the door itself. The valley behind the gate is not a picture. Its stars, ridges, lake and trees are drawn in code from a fixed seed, so they come out the same every time. The runes on the arch are five stroke shapes repeated round it, and spell nothing.
+
+## 7. Sound
+
+Every effect is a short cut from the ElevenLabs sound effects library: one horse gallop gives three hoofbeats, a chest gives the clasps, hinges and lock tumblers. The cuts are played by a small sample player with pitch, pan and level per note, so one harp note becomes a three-note phrase for "speaking" and a low one for "asleep". The Ring is the exception: its four sounds are mixes of generated effects and synthesis, made for it. The two doors add a few notes made in the browser: a bell of four sine tones, a breath of filtered noise. The sources are listed in [SOUND-CREDITS.md](../SOUND-CREDITS.md).
+
+## 8. What changed on the way
 
 - **One light for everything made the mechanisms look alike.** Giving each its own light, and then the shared surface pass, is most of why they read as objects.
 - **A bridge was built and retired.** The council began alongside a third piece, a bridge, which did not make it into the set.
 - **The pictures had to become pieces.** The first encounters were stills you could only tap. They became controls when each was edited into its second state and given a height map.
 - **Packaging as single files exposed what the gallery page had been doing for them.** The original page hid some elements with one page-wide rule; with that rule gone each encounter drew itself twice, one picture on top of the other, until the rule moved into the control.
 
-## 7. What is not here
+## 9. What is not here
 
 - The reference stills, and the board they were collected on.
 - The Blender scripts and full-size renders. The parts in `art/` are at the size they ship.

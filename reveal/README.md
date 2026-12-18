@@ -2,7 +2,7 @@
 
 A press-and-hold reveal. An iron shutter is set in an oak door hatch with a brass ring on it. Hold the ring and the shutter lifts to show a short message behind it; let go and it drops shut.
 
-One of twenty-four files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
+One of twenty-seven files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
 
 ## Run it
 

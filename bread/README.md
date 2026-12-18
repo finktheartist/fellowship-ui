@@ -2,7 +2,7 @@
 
 A counter from 0 to 4. Four squares of golden bread sit in an open leaf wrapper. Tap a square and it snaps off and is served, leaving crumbs; tap its empty space and it goes back. The value is how many are served.
 
-One of twenty-four files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
+One of twenty-seven files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
 
 ## Run it
 

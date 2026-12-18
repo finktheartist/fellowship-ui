@@ -2,7 +2,7 @@
 
 An on/off switch with some ceremony. A great gilded horn lies above a row of five shields. Press and the horn sounds, and the shields come up one after another into a wall in front of it, each landing with its own knock. Press again and they are lowered.
 
-One of twenty-four files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
+One of twenty-seven files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
 
 ## Run it
 

@@ -2,7 +2,7 @@
 
 A volume slider. A timber sluice gate is set in a castle wall with water running under it. Raise the gate and more water comes through and the sound of rain gets louder; lower it all the way and it stops.
 
-One of twenty-four files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
+One of twenty-seven files in this repo. Same idea in each (an ordinary control built as a prop from a fantasy film), different control.
 
 ## Run it
 
