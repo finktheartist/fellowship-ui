@@ -1571,6 +1571,10 @@ const WonderArt = (() => {
       this.innerHTML =
         '<div class="stage"><canvas width="768" height="512" aria-hidden="true"></canvas></div>' +
         '<div class="reading"><span role="status" aria-live="polite"></span><button type="button" class="undo" hidden>Undo</button></div>'
+      on(this, 'keydown', () => delete this.dataset.hand)
+      on(this, 'focusout', (e) => {
+        if (!this.contains(e.relatedTarget)) delete this.dataset.hand
+      })
       this.stage = this.querySelector('.stage')
       this.canvas = this.querySelector('canvas')
       this.ctx = this.canvas.getContext('2d')
@@ -1838,6 +1842,9 @@ const WonderArt = (() => {
     start(e, i) {
       if (this.down || e.button !== 0 || !e.isPrimary) return
       e.preventDefault()
+      // Focusing in code makes a browser draw the keyboard ring even for a finger or a mouse. The mark says a hand did it;
+      // any key, or focus leaving the control, takes the mark off again.
+      this.dataset.hand = ''
       e.currentTarget.focus({ preventScroll: true })
       e.currentTarget.setPointerCapture(e.pointerId)
       this.down = {
@@ -2087,6 +2094,7 @@ ${TAG} button{font:inherit;color:inherit;background:none;border:0;padding:0;curs
 ${TAG} button:disabled{cursor:default}
 ${TAG} .stage button{position:absolute;inset:0;border-radius:14px;touch-action:none}
 ${TAG} .stage button:focus-visible{outline:1px solid #dfbd84;outline-offset:2px}
+${TAG}[data-hand] .stage button:focus-visible{outline:none}
 ${TAG}:is([kind=sword],[kind=dam],[kind=glass]) .stage button{cursor:grab}
 ${TAG}:is([kind=sword],[kind=dam],[kind=glass]) .stage button:active{cursor:grabbing}
 ${TAG}[kind=pool] .stage button{cursor:ew-resize}

@@ -256,6 +256,12 @@ for (const c of SPEC) {
   const inForm = c.kit === 'mechanism';
   check(`${name}: <${c.tag}> is defined and starts at its default`, (await ev(`!!customElements.get('${c.tag}')`)) && (await value()) === c.start, `value ${JSON.stringify(await value())}`);
   check(`${name}: a named one ${inForm ? 'is in' : 'stays out of'} its form's data`, (await form()) === (inForm ? `${name}=${c.start}` : ''), (await form()) || '(empty)');
+  if (c.kit === 'encounter') { // these focus themselves in code when pressed, which must not draw the keyboard ring for a finger or a mouse
+    const ring = () => ev(`getComputedStyle(document.activeElement).outlineStyle + ' on ' + document.activeElement.tagName.toLowerCase()`);
+    await tap('button'); const pressed = await ring(); await key(' '); const keyed = await ring();
+    check(`${name}: a press draws no focus ring, and a key brings it back`, pressed === 'none on button' && keyed === 'solid on button', `${pressed}, then ${keyed}`);
+    logs = []; await open(name);
+  }
   await DRIVE[name]();
   if (inForm) { await ev(`document.querySelector('form').reset()`); await sleep(500); check(`${name}: a form reset returns it to the default`, (await value()) === c.start, JSON.stringify(await value())); }
   const wide = await ev(`document.documentElement.scrollWidth - innerWidth`);
