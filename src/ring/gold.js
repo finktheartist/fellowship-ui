@@ -8,7 +8,7 @@ const clamp=(x,min=0,max=1)=>Math.min(max,Math.max(min,x));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Tuning, as [value, min, max, step]: loudness, the two sound layers, seconds for play(), sparks, idle
 // movement, how hot the letters burn, how bright the metal is and how far the sky is turned.
-const P=tuned({gain:[.46,0,1,.01],voices:[1,0,1.6,.01],embers:[1,0,1.6,.01],duration:[5,1.5,15,.1],magic:[1,.2,2,.05],hover:[1,0,2,.05],heat:[1,.25,1.8,.05],brightness:[1,.2,2,.05],reflection:[.023,0,1,.01]});
+const P=tuned({gain:[.26,0,1,.01],voices:[1,0,1.6,.01],embers:[1,0,1.6,.01],duration:[5,1.5,15,.1],magic:[1,.2,2,.05],hover:[1,0,2,.05],heat:[1,.25,1.8,.05],brightness:[1,.2,2,.05],reflection:[.023,0,1,.01]});
 const goldVertex=`#version 300 es
 precision highp float;
 layout(location=0)in vec3 pos;
