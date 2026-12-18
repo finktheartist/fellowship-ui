@@ -42,7 +42,7 @@ Each person says one line. The nine lines were generated with ElevenLabs stock v
 
 ## 4. The eye
 
-The Eye is a shader. The iris is a procedural texture, the fire is drawn per frame from the state the eye is in, and the glass ball refracts it and reflects the same courtyard sky. Each of the nine states is a set of numbers (how wide the pupil is, how bright, what colour, how fast the fire turns), and a change of state eases from one set to the next. The nine still pictures in the file are what it shows when WebGL is not available.
+The Eye is a shader. The iris is a procedural texture baked once to a picture, the fire is drawn per frame from the state the eye is in, and the glass ball refracts it and reflects the same courtyard sky. Each of the nine states is a set of numbers (how wide the pupil is, how bright, what colour, how fast the fire turns), and a change of state eases from one set to the next. The nine still pictures in the file are what it shows when WebGL is not available.
 
 ## 5. Sound
 
